@@ -133,9 +133,16 @@
   /* Zodiac grid */
   .zodiac-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(6, 1fr);
     gap: 0.75rem;
     margin-bottom: 2.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .zodiac-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .zodiac-grid { grid-template-columns: repeat(3, 1fr); }
   }
 
   .zodiac-btn {
@@ -347,7 +354,7 @@
 
 <script>
 const signs = [
-  { name: 'Aries',       symbol: '♈', dates: 'Mar 21 – Apr 19',
+  { name: 'Aries',       symbol: '🐏', dates: 'Mar 21 – Apr 19',
     readings: [
       "The stars ignite your ambition today, Aries. A bold move you've been hesitating on is now fully supported by the cosmos. Trust your instincts — especially around midday when your energy peaks. Financially, an unexpected opportunity knocks; keep your eyes open. In relationships, honesty brings you closer than any grand gesture could.",
       "Mars fuels your drive today, making you unstoppable in pursuit of your goals. However, be mindful of rushing — the tortoise beats the hare when wisdom guides speed. A conversation with a friend may open a surprising door tonight.",
@@ -355,7 +362,7 @@ const signs = [
     lucky: { number: '9', color: 'Red', time: '3:00 PM' },
     ratings: { Love: 80, Career: 90, Health: 75, Money: 85 }
   },
-  { name: 'Taurus',      symbol: '♉', dates: 'Apr 20 – May 20',
+  { name: 'Taurus',      symbol: '🐂', dates: 'Apr 20 – May 20',
     readings: [
       "Venus blesses your day with beauty and abundance, Taurus. Surround yourself with things that bring comfort — your senses are heightened and pleasure is well-deserved. Financially, patience is your superpower; don't rush a decision that deserves careful thought. Love flourishes quietly but meaningfully today.",
       "Stability is your gift and your challenge today. While others may be restless, you hold the center. Someone close notices and appreciates your steady presence. A small financial win arrives in an unexpected form.",
@@ -363,7 +370,7 @@ const signs = [
     lucky: { number: '6', color: 'Green', time: '10:00 AM' },
     ratings: { Love: 88, Career: 72, Health: 90, Money: 78 }
   },
-  { name: 'Gemini',      symbol: '♊', dates: 'May 21 – Jun 20',
+  { name: 'Gemini',      symbol: '👯', dates: 'May 21 – Jun 20',
     readings: [
       "Your mind is electric today, Gemini. Ideas flow freely and conversations spark genuine connection. This is an excellent day for pitching, writing, or any creative collaboration. Avoid scattering your energy — pick your best idea and give it full focus. A message you've been waiting for may arrive before evening.",
       "Mercury sharpens your wit to a fine point today. Use your words carefully — they carry more weight than usual. A misunderstanding from the past week can be cleared up with one honest conversation.",
@@ -371,7 +378,7 @@ const signs = [
     lucky: { number: '5', color: 'Yellow', time: '11:00 AM' },
     ratings: { Love: 75, Career: 88, Health: 70, Money: 72 }
   },
-  { name: 'Cancer',      symbol: '♋', dates: 'Jun 21 – Jul 22',
+  { name: 'Cancer',      symbol: '🦀', dates: 'Jun 21 – Jul 22',
     readings: [
       "The Moon, your ruler, bathes you in intuitive light today, Cancer. Your emotional intelligence is at its peak — trust what you feel, not just what you see. Home and family bring unexpected joy. In work matters, your empathy becomes your greatest professional asset. Allow yourself to receive as well as give.",
       "Nurture yourself today as much as you nurture others. A quiet moment of reflection reveals an answer you've been searching for. Financially, a cautious approach protects what you've built.",
@@ -379,7 +386,7 @@ const signs = [
     lucky: { number: '2', color: 'Silver', time: '7:00 PM' },
     ratings: { Love: 92, Career: 68, Health: 82, Money: 70 }
   },
-  { name: 'Leo',         symbol: '♌', dates: 'Jul 23 – Aug 22',
+  { name: 'Leo',         symbol: '🦁', dates: 'Jul 23 – Aug 22',
     readings: [
       "The Sun shines brightest on you today, Leo. Your natural magnetism draws people in — use this influence with generosity and you'll inspire loyalty that lasts far beyond today. Creative projects receive a cosmic boost. Romance is particularly favored; let your warmth lead. A recognition or compliment arrives at just the right moment.",
       "Step into the spotlight you were born for, Leo. Today's energy supports bold self-expression in all forms. An admirer makes themselves known, and a creative risk you take today pays off beautifully.",
@@ -387,7 +394,7 @@ const signs = [
     lucky: { number: '1', color: 'Gold', time: '12:00 PM' },
     ratings: { Love: 90, Career: 85, Health: 88, Money: 80 }
   },
-  { name: 'Virgo',       symbol: '♍', dates: 'Aug 23 – Sep 22',
+  { name: 'Virgo',       symbol: '🌾', dates: 'Aug 23 – Sep 22',
     readings: [
       "Your analytical mind finds the solution everyone else missed today, Virgo. A project benefits enormously from your attention to detail — don't dismiss the small things you notice. Health routines started today are especially likely to stick. In relationships, your thoughtful gestures speak volumes. Financial planning done today sets a strong foundation.",
       "Mercury rewards your precision today. A thorough review of an important document saves you from a future headache. Someone at work recognizes your contributions — expect acknowledgment soon.",
@@ -395,7 +402,7 @@ const signs = [
     lucky: { number: '4', color: 'Navy', time: '9:00 AM' },
     ratings: { Love: 70, Career: 92, Health: 85, Money: 88 }
   },
-  { name: 'Libra',       symbol: '♎', dates: 'Sep 23 – Oct 22',
+  { name: 'Libra',       symbol: '⚖️', dates: 'Sep 23 – Oct 22',
     readings: [
       "Balance is your birthright, and today the cosmos invites you to embody it fully, Libra. A decision that has felt impossible suddenly becomes clear — your inner scales find equilibrium. Social connections are highlighted; an event or gathering brings someone meaningful into your orbit. Beauty and harmony surround you wherever you direct your attention.",
       "Venus blesses your relationships with a golden touch today. A compromise you offer is received with deep appreciation. An artistic or creative pursuit calls to you — answer it.",
@@ -403,7 +410,7 @@ const signs = [
     lucky: { number: '7', color: 'Pink', time: '6:00 PM' },
     ratings: { Love: 95, Career: 75, Health: 78, Money: 74 }
   },
-  { name: 'Scorpio',     symbol: '♏', dates: 'Oct 23 – Nov 21',
+  { name: 'Scorpio',     symbol: '🦂', dates: 'Oct 23 – Nov 21',
     readings: [
       "Pluto stirs the depths today, Scorpio, bringing powerful transformation within reach. Something hidden comes to light — and rather than unsettling you, this revelation is the key you've been missing. Your instincts are uncannily accurate; act on what you sense rather than what you can prove. In power and in love, you are formidable.",
       "Your perceptive nature sees through facades today with ease. Use this gift gently — not everyone is ready for the truth you hold. A financial matter that seemed stuck begins to move forward.",
@@ -411,7 +418,7 @@ const signs = [
     lucky: { number: '8', color: 'Crimson', time: '8:00 PM' },
     ratings: { Love: 82, Career: 88, Health: 72, Money: 90 }
   },
-  { name: 'Sagittarius', symbol: '♐', dates: 'Nov 22 – Dec 21',
+  { name: 'Sagittarius', symbol: '🏹', dates: 'Nov 22 – Dec 21',
     readings: [
       "Jupiter expands your horizons today, Sagittarius. An invitation or opportunity with an international or educational flavor lands in your lap — say yes. Your optimism is contagious and draws exactly the right collaborators. Adventure awaits in even the most ordinary moments. A philosophical conversation tonight changes your perspective in a lasting way.",
       "The archer's arrow flies true today. Your honesty, even when it stings, earns lasting respect. A travel opportunity or learning experience presents itself — seize it without overthinking.",
@@ -419,7 +426,7 @@ const signs = [
     lucky: { number: '3', color: 'Purple', time: '2:00 PM' },
     ratings: { Love: 78, Career: 82, Health: 90, Money: 76 }
   },
-  { name: 'Capricorn',   symbol: '♑', dates: 'Dec 22 – Jan 19',
+  { name: 'Capricorn',   symbol: '🐐', dates: 'Dec 22 – Jan 19',
     readings: [
       "Saturn rewards your discipline today, Capricorn. The hard work you've put in quietly behind the scenes is about to receive visible recognition. A career development or professional connection comes through that validates your long-term strategy. Stay the course — your mountain-climbing approach is exactly what this moment requires. Financial security grows.",
       "Practical wisdom guides every step you take today. A mentor or authority figure offers guidance worth heeding. Your reputation for reliability opens a door that enthusiasm alone could never unlock.",
@@ -427,7 +434,7 @@ const signs = [
     lucky: { number: '10', color: 'Brown', time: '8:00 AM' },
     ratings: { Love: 68, Career: 95, Health: 80, Money: 92 }
   },
-  { name: 'Aquarius',    symbol: '♒', dates: 'Jan 20 – Feb 18',
+  { name: 'Aquarius',    symbol: '🏺', dates: 'Jan 20 – Feb 18',
     readings: [
       "Uranus sparks innovation through you today, Aquarius. An unconventional idea you've been keeping to yourself deserves to see the light — the timing is exactly right. Community and collective action energize you. Technology or social platforms become powerful tools in your hands today. A friendship deepens into something truly rare and meaningful.",
       "Your vision of the future inspires others today. A group project or collaborative effort benefits enormously from your leadership. An unexpected technological discovery saves you significant time or resources.",
@@ -435,7 +442,7 @@ const signs = [
     lucky: { number: '11', color: 'Electric Blue', time: '4:00 PM' },
     ratings: { Love: 74, Career: 86, Health: 76, Money: 80 }
   },
-  { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20',
+  { name: 'Pisces',      symbol: '🐟', dates: 'Feb 19 – Mar 20',
     readings: [
       "Neptune deepens your intuition to oceanic levels today, Pisces. Creative and spiritual pursuits are profoundly rewarding — make time for both. A dream from last night carries a message worth reflecting on. In love, your compassion and sensitivity create unforgettable moments of connection. Trust the universe's timing; what you seek is also seeking you.",
       "Your sensitivity is a superpower today, not a burden. An artistic project channels emotions into something beautiful and lasting. A quiet act of kindness you offer comes back to you threefold.",
