@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuckyDaily – Your Daily Horoscope & Fortune</title>
+<meta name="description" content="Get your free daily horoscope, lucky numbers, and fortune reading. Updated every day for all 12 zodiac signs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0d0d1a;
+    --deep: #13132b;
+    --card: #1a1a35;
+    --border: rgba(180,140,255,0.15);
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --purple: #9b72f5;
+    --purple-soft: rgba(155,114,245,0.12);
+    --text: #e8e0f0;
+    --muted: #8a82a0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--night);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 40%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 25% 55%, rgba(155,114,245,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Ad placeholder styles */
+  .ad-slot {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .ad-slot-banner { width: 100%; height: 90px; margin: 0 auto 2rem; max-width: 728px; }
+  .ad-slot-side { width: 160px; height: 600px; flex-shrink: 0; }
+  .ad-slot-inline { width: 100%; height: 250px; margin: 2rem 0; }
+
+  /* Layout */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .date-display {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.35rem 1rem;
+    background: var(--purple-soft);
+    border: 1px solid rgba(155,114,245,0.3);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--purple);
+    letter-spacing: 0.08em;
+  }
+
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* Top ad banner */
+  .top-ad { display: flex; justify-content: center; margin-bottom: 2.5rem; }
+
+  /* Section title */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Zodiac grid */
+  .zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .zodiac-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 0.5rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .zodiac-btn:hover {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    transform: translateY(-2px);
+  }
+
+  .zodiac-btn.active {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  .zodiac-symbol { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+  .zodiac-name { font-size: 0.8rem; font-weight: 500; display: block; }
+  .zodiac-dates { font-size: 0.65rem; color: var(--muted); display: block; margin-top: 0.2rem; }
+
+  /* Reading card */
+  .reading-wrap {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .reading-card {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: none;
+  }
+
+  .reading-card.visible { display: block; }
+
+  .reading-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .reading-symbol { font-size: 3rem; }
+
+  .reading-sign-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+  }
+
+  .reading-sign-dates { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .reading-body { font-size: 0.95rem; line-height: 1.8; color: var(--text); margin-bottom: 1.5rem; }
+
+  /* Lucky stats */
+  .lucky-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .lucky-item {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    text-align: center;
+  }
+
+  .lucky-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.4rem; }
+  .lucky-value { font-size: 1rem; font-weight: 500; color: var(--gold-light); }
+
+  /* Ratings */
+  .ratings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .rating-item { display: flex; flex-direction: column; gap: 0.35rem; }
+  .rating-label { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; }
+  .rating-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .rating-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--purple), var(--gold)); transition: width 0.8s ease; }
+
+  /* Placeholder state */
+  .reading-placeholder {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    flex: 1;
+  }
+
+  .placeholder-symbol { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+  .placeholder-text { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  footer a { color: var(--purple); text-decoration: none; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .reading-wrap { flex-direction: column; }
+    .ad-slot-side { display: none; }
+    .lucky-grid { grid-template-columns: repeat(3, 1fr); }
+    .ratings-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ LuckyDaily</div>
+  <div class="tagline">Your daily cosmic guidance</div>
+  <div class="date-display" id="dateDisplay"></div>
+</header>
+
+<main>
+
+  <!-- Top banner ad slot -->
+  <div class="top-ad">
+    <div class="ad-slot ad-slot-banner">Advertisement</div>
+  </div>
+
+  <div class="section-title">✦ Choose Your Sign ✦</div>
+
+  <!-- Zodiac selector -->
+  <div class="zodiac-grid" id="zodiacGrid"></div>
+
+  <!-- Reading area + side ad -->
+  <div class="reading-wrap">
+
+    <!-- Reading card -->
+    <div id="readingPlaceholder" class="reading-placeholder">
+      <div class="placeholder-symbol">🔮</div>
+      <p class="placeholder-text">Select your zodiac sign above<br>to reveal your daily reading</p>
+    </div>
+
+    <div id="readingCard" class="reading-card">
+      <div class="reading-header">
+        <span class="reading-symbol" id="readingSymbol"></span>
+        <div>
+          <div class="reading-sign-name" id="readingName"></div>
+          <div class="reading-sign-dates" id="readingDates"></div>
+        </div>
+      </div>
+      <p class="reading-body" id="readingText"></p>
+
+      <!-- Inline ad -->
+      <div class="ad-slot ad-slot-inline">Advertisement</div>
+
+      <div class="lucky-grid">
+        <div class="lucky-item">
+          <span class="lucky-label">Lucky Number</span>
+          <span class="lucky-value" id="luckyNumber"></span>
+        </div>
+        <div class="lucky-item">
+          <span class="lucky-label">Lucky Color</span>
+          <span class="lucky-value" id="luckyColor"></span>
+        </div>
+        <div class="lucky-item">
+          <span class="lucky-label">Lucky Time</span>
+          <span class="lucky-value" id="luckyTime"></span>
+        </div>
+      </div>
+
+      <div class="ratings-grid" id="ratingsGrid"></div>
+    </div>
+
+    <!-- Side ad (desktop only) -->
+    <div class="ad-slot ad-slot-side">Advertisement</div>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2025 LuckyDaily · <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · For entertainment purposes only</p>
+</footer>
+
+<script>
+const signs = [
+  { name: 'Aries',       symbol: '♈', dates: 'Mar 21 – Apr 19',
+    readings: [
+      "The stars ignite your ambition today, Aries. A bold move you've been hesitating on is now fully supported by the cosmos. Trust your instincts — especially around midday when your energy peaks. Financially, an unexpected opportunity knocks; keep your eyes open. In relationships, honesty brings you closer than any grand gesture could.",
+      "Mars fuels your drive today, making you unstoppable in pursuit of your goals. However, be mindful of rushing — the tortoise beats the hare when wisdom guides speed. A conversation with a friend may open a surprising door tonight.",
+    ],
+    lucky: { number: '9', color: 'Red', time: '3:00 PM' },
+    ratings: { Love: 80, Career: 90, Health: 75, Money: 85 }
+  },
+  { name: 'Taurus',      symbol: '♉', dates: 'Apr 20 – May 20',
+    readings: [
+      "Venus blesses your day with beauty and abundance, Taurus. Surround yourself with things that bring comfort — your senses are heightened and pleasure is well-deserved. Financially, patience is your superpower; don't rush a decision that deserves careful thought. Love flourishes quietly but meaningfully today.",
+      "Stability is your gift and your challenge today. While others may be restless, you hold the center. Someone close notices and appreciates your steady presence. A small financial win arrives in an unexpected form.",
+    ],
+    lucky: { number: '6', color: 'Green', time: '10:00 AM' },
+    ratings: { Love: 88, Career: 72, Health: 90, Money: 78 }
+  },
+  { name: 'Gemini',      symbol: '♊', dates: 'May 21 – Jun 20',
+    readings: [
+      "Your mind is electric today, Gemini. Ideas flow freely and conversations spark genuine connection. This is an excellent day for pitching, writing, or any creative collaboration. Avoid scattering your energy — pick your best idea and give it full focus. A message you've been waiting for may arrive before evening.",
+      "Mercury sharpens your wit to a fine point today. Use your words carefully — they carry more weight than usual. A misunderstanding from the past week can be cleared up with one honest conversation.",
+    ],
+    lucky: { number: '5', color: 'Yellow', time: '11:00 AM' },
+    ratings: { Love: 75, Career: 88, Health: 70, Money: 72 }
+  },
+  { name: 'Cancer',      symbol: '♋', dates: 'Jun 21 – Jul 22',
+    readings: [
+      "The Moon, your ruler, bathes you in intuitive light today, Cancer. Your emotional intelligence is at its peak — trust what you feel, not just what you see. Home and family bring unexpected joy. In work matters, your empathy becomes your greatest professional asset. Allow yourself to receive as well as give.",
+      "Nurture yourself today as much as you nurture others. A quiet moment of reflection reveals an answer you've been searching for. Financially, a cautious approach protects what you've built.",
+    ],
+    lucky: { number: '2', color: 'Silver', time: '7:00 PM' },
+    ratings: { Love: 92, Career: 68, Health: 82, Money: 70 }
+  },
+  { name: 'Leo',         symbol: '♌', dates: 'Jul 23 – Aug 22',
+    readings: [
+      "The Sun shines brightest on you today, Leo. Your natural magnetism draws people in — use this influence with generosity and you'll inspire loyalty that lasts far beyond today. Creative projects receive a cosmic boost. Romance is particularly favored; let your warmth lead. A recognition or compliment arrives at just the right moment.",
+      "Step into the spotlight you were born for, Leo. Today's energy supports bold self-expression in all forms. An admirer makes themselves known, and a creative risk you take today pays off beautifully.",
+    ],
+    lucky: { number: '1', color: 'Gold', time: '12:00 PM' },
+    ratings: { Love: 90, Career: 85, Health: 88, Money: 80 }
+  },
+  { name: 'Virgo',       symbol: '♍', dates: 'Aug 23 – Sep 22',
+    readings: [
+      "Your analytical mind finds the solution everyone else missed today, Virgo. A project benefits enormously from your attention to detail — don't dismiss the small things you notice. Health routines started today are especially likely to stick. In relationships, your thoughtful gestures speak volumes. Financial planning done today sets a strong foundation.",
+      "Mercury rewards your precision today. A thorough review of an important document saves you from a future headache. Someone at work recognizes your contributions — expect acknowledgment soon.",
+    ],
+    lucky: { number: '4', color: 'Navy', time: '9:00 AM' },
+    ratings: { Love: 70, Career: 92, Health: 85, Money: 88 }
+  },
+  { name: 'Libra',       symbol: '♎', dates: 'Sep 23 – Oct 22',
+    readings: [
+      "Balance is your birthright, and today the cosmos invites you to embody it fully, Libra. A decision that has felt impossible suddenly becomes clear — your inner scales find equilibrium. Social connections are highlighted; an event or gathering brings someone meaningful into your orbit. Beauty and harmony surround you wherever you direct your attention.",
+      "Venus blesses your relationships with a golden touch today. A compromise you offer is received with deep appreciation. An artistic or creative pursuit calls to you — answer it.",
+    ],
+    lucky: { number: '7', color: 'Pink', time: '6:00 PM' },
+    ratings: { Love: 95, Career: 75, Health: 78, Money: 74 }
+  },
+  { name: 'Scorpio',     symbol: '♏', dates: 'Oct 23 – Nov 21',
+    readings: [
+      "Pluto stirs the depths today, Scorpio, bringing powerful transformation within reach. Something hidden comes to light — and rather than unsettling you, this revelation is the key you've been missing. Your instincts are uncannily accurate; act on what you sense rather than what you can prove. In power and in love, you are formidable.",
+      "Your perceptive nature sees through facades today with ease. Use this gift gently — not everyone is ready for the truth you hold. A financial matter that seemed stuck begins to move forward.",
+    ],
+    lucky: { number: '8', color: 'Crimson', time: '8:00 PM' },
+    ratings: { Love: 82, Career: 88, Health: 72, Money: 90 }
+  },
+  { name: 'Sagittarius', symbol: '♐', dates: 'Nov 22 – Dec 21',
+    readings: [
+      "Jupiter expands your horizons today, Sagittarius. An invitation or opportunity with an international or educational flavor lands in your lap — say yes. Your optimism is contagious and draws exactly the right collaborators. Adventure awaits in even the most ordinary moments. A philosophical conversation tonight changes your perspective in a lasting way.",
+      "The archer's arrow flies true today. Your honesty, even when it stings, earns lasting respect. A travel opportunity or learning experience presents itself — seize it without overthinking.",
+    ],
+    lucky: { number: '3', color: 'Purple', time: '2:00 PM' },
+    ratings: { Love: 78, Career: 82, Health: 90, Money: 76 }
+  },
+  { name: 'Capricorn',   symbol: '♑', dates: 'Dec 22 – Jan 19',
+    readings: [
+      "Saturn rewards your discipline today, Capricorn. The hard work you've put in quietly behind the scenes is about to receive visible recognition. A career development or professional connection comes through that validates your long-term strategy. Stay the course — your mountain-climbing approach is exactly what this moment requires. Financial security grows.",
+      "Practical wisdom guides every step you take today. A mentor or authority figure offers guidance worth heeding. Your reputation for reliability opens a door that enthusiasm alone could never unlock.",
+    ],
+    lucky: { number: '10', color: 'Brown', time: '8:00 AM' },
+    ratings: { Love: 68, Career: 95, Health: 80, Money: 92 }
+  },
+  { name: 'Aquarius',    symbol: '♒', dates: 'Jan 20 – Feb 18',
+    readings: [
+      "Uranus sparks innovation through you today, Aquarius. An unconventional idea you've been keeping to yourself deserves to see the light — the timing is exactly right. Community and collective action energize you. Technology or social platforms become powerful tools in your hands today. A friendship deepens into something truly rare and meaningful.",
+      "Your vision of the future inspires others today. A group project or collaborative effort benefits enormously from your leadership. An unexpected technological discovery saves you significant time or resources.",
+    ],
+    lucky: { number: '11', color: 'Electric Blue', time: '4:00 PM' },
+    ratings: { Love: 74, Career: 86, Health: 76, Money: 80 }
+  },
+  { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20',
+    readings: [
+      "Neptune deepens your intuition to oceanic levels today, Pisces. Creative and spiritual pursuits are profoundly rewarding — make time for both. A dream from last night carries a message worth reflecting on. In love, your compassion and sensitivity create unforgettable moments of connection. Trust the universe's timing; what you seek is also seeking you.",
+      "Your sensitivity is a superpower today, not a burden. An artistic project channels emotions into something beautiful and lasting. A quiet act of kindness you offer comes back to you threefold.",
+    ],
+    lucky: { number: '12', color: 'Sea Green', time: '9:00 PM' },
+    ratings: { Love: 90, Career: 70, Health: 84, Money: 68 }
+  },
+];
+
+const ratingColors = { Love: '#f472b6', Career: '#818cf8', Health: '#34d399', Money: '#fbbf24' };
+
+// Set date
+const now = new Date();
+const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+document.getElementById('dateDisplay').textContent = dateStr;
+
+// Seed random by date so readings are consistent per day
+function seededRandom(seed) {
+  let x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+const dateSeed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+
+// Build zodiac grid
+const grid = document.getElementById('zodiacGrid');
+signs.forEach((sign, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'zodiac-btn';
+  btn.innerHTML = `<span class="zodiac-symbol">${sign.symbol}</span><span class="zodiac-name">${sign.name}</span><span class="zodiac-dates">${sign.dates}</span>`;
+  btn.addEventListener('click', () => showReading(i, btn));
+  grid.appendChild(btn);
+});
+
+function showReading(index, btn) {
+  // Update active button
+  document.querySelectorAll('.zodiac-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const sign = signs[index];
+  const readingIndex = Math.floor(seededRandom(dateSeed + index) * sign.readings.length);
+
+  document.getElementById('readingPlaceholder').style.display = 'none';
+  const card = document.getElementById('readingCard');
+  card.classList.add('visible');
+
+  document.getElementById('readingSymbol').textContent = sign.symbol;
+  document.getElementById('readingName').textContent = sign.name;
+  document.getElementById('readingDates').textContent = sign.dates;
+  document.getElementById('readingText').textContent = sign.readings[readingIndex];
+  document.getElementById('luckyNumber').textContent = sign.lucky.number;
+  document.getElementById('luckyColor').textContent = sign.lucky.color;
+  document.getElementById('luckyTime').textContent = sign.lucky.time;
+
+  // Ratings
+  const ratingsGrid = document.getElementById('ratingsGrid');
+  ratingsGrid.innerHTML = '';
+  Object.entries(sign.ratings).forEach(([label, value]) => {
+    const item = document.createElement('div');
+    item.className = 'rating-item';
+    item.innerHTML = `
+      <div class="rating-label"><span>${label}</span><span>${value}%</span></div>
+      <div class="rating-bar"><div class="rating-fill" style="width:0%;background:linear-gradient(90deg,${ratingColors[label]},var(--gold))"></div></div>
+    `;
+    ratingsGrid.appendChild(item);
+    // Animate bar
+    setTimeout(() => item.querySelector('.rating-fill').style.width = value + '%', 50);
+  });
+
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
